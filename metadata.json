@@ -1,0 +1,6 @@
+{
+  "name": "Remora Trader Mirror",
+  "description": "Platform Mirror Sinyal dan Analisis Saham Terpercaya",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

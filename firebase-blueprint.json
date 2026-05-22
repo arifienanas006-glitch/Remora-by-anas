@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "Comment": {
+      "title": "Comment",
+      "description": "Community member comment structure on a mirror post or signal",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "author": { "type": "string" },
+        "avatar": { "type": "string" },
+        "content": { "type": "string" },
+        "time": { "type": "string" }
+      },
+      "required": ["id", "author", "content", "time"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Remora Trader Mirror social post detailing market updates",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "author": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "avatar": { "type": "string" },
+            "isBot": { "type": "boolean" },
+            "role": { "type": "string" }
+          },
+          "required": ["name", "avatar", "isBot", "role"]
+        },
+        "time": { "type": "string" },
+        "content": { "type": "string" },
+        "tags": { "type": "array" },
+        "chartData": { "type": "object" },
+        "videoData": { "type": "object" },
+        "fileData": { "type": "object" },
+        "likes": { "type": "number" },
+        "likedByUser": { "type": "boolean" },
+        "commentCount": { "type": "number" },
+        "comments": { "type": "array" },
+        "reactions": { "type": "object", "description": "Key-value of emojis and their reaction frequencies" }
+      },
+      "required": ["id", "author", "time", "content", "tags"]
+    },
+    "Signal": {
+      "title": "Signal",
+      "description": "Trading signals outlining entry, stop loss, and exit targets",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "symbol": { "type": "string" },
+        "companyName": { "type": "string" },
+        "type": { "type": "string", "enum": ["Swing", "Day Trade", "Scalping"] },
+        "status": { "type": "string", "enum": ["HOLD", "WATCH", "BUY", "TAKE PROFIT", "SELL"] },
+        "author": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "avatar": { "type": "string" },
+            "isVerified": { "type": "boolean" }
+          },
+          "required": ["name", "avatar", "isVerified"]
+        },
+        "time": { "type": "string" },
+        "entryRange": { "type": "array" },
+        "currentPrice": { "type": "number" },
+        "targets": { "type": "array" },
+        "stopLoss": { "type": "number" },
+        "analysis": { "type": "string" },
+        "likes": { "type": "number" },
+        "likedByUser": { "type": "boolean" },
+        "commentCount": { "type": "number" },
+        "comments": { "type": "array" },
+        "isBookmarked": { "type": "boolean" },
+        "reactions": { "type": "object", "description": "Key-value of emojis list" }
+      },
+      "required": ["id", "symbol", "companyName", "type", "status", "author", "time", "entryRange", "currentPrice", "targets", "stopLoss", "analysis"]
+    },
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Active or closed trade tracking record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "symbol": { "type": "string" },
+        "companyName": { "type": "string" },
+        "type": { "type": "string", "enum": ["Swing", "Day Trade", "Scalping"] },
+        "status": { "type": "string", "enum": ["AKTIF", "CLOSED", "TAKE PROFIT"] },
+        "entryPrice": { "type": "number" },
+        "currentPrice": { "type": "number" },
+        "exitPrice": { "type": "number" },
+        "floatingPct": { "type": "number" },
+        "entryDate": { "type": "string" },
+        "exitDate": { "type": "string" },
+        "targets": { "type": "array" },
+        "progress": { "type": "number" }
+      },
+      "required": ["id", "symbol", "companyName", "type", "status", "entryPrice", "currentPrice", "floatingPct", "entryDate", "progress"]
+    },
+    "VideoItem": {
+      "title": "VideoItem",
+      "description": "Premium webinar recordings and analysis files",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "duration": { "type": "string" },
+        "category": { "type": "string", "enum": ["Webinar", "Market Update", "Q&A", "Lainnya"] },
+        "author": { "type": "string" },
+        "avatar": { "type": "string" },
+        "isVerified": { "type": "boolean" },
+        "publishedDate": { "type": "string" },
+        "views": { "type": "string" },
+        "description": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "source": { "type": "string" }
+      },
+      "required": ["id", "title", "duration", "category", "author", "avatar", "isVerified", "publishedDate", "views", "description", "thumbnailUrl", "source"]
+    }
+  },
+  "firestore": {
+    "/posts/{postId}": {
+      "schema": "Post",
+      "description": "Collection of market-update mirror posts from Hangky, bots, or research devs"
+    },
+    "/signals/{signalId}": {
+      "schema": "Signal",
+      "description": "Collection of active/inactive swing/day trading signals"
+    },
+    "/portfolio/{portfolioId}": {
+      "schema": "PortfolioItem",
+      "description": "Collection of tracked real-world trade portfolios"
+    },
+    "/videos/{videoId}": {
+      "schema": "VideoItem",
+      "description": "Collection of video webinars in the vault page"
+    }
+  }
+}
